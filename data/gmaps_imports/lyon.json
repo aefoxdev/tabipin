@@ -1,0 +1,119 @@
+{
+  "key": "lyon",
+  "title": "Lyon🍷🥘",
+  "count": 16,
+  "places": [
+    {
+      "name": "Bouchon Tupin",
+      "note": "",
+      "address": "30 Rue Tupin, 69002 Lyon, Fransa",
+      "lat": 45.762906,
+      "lng": 4.834939
+    },
+    {
+      "name": "Les Papas Sucrés",
+      "note": "",
+      "address": "42 Rue Sala, 69002 Lyon, Fransa",
+      "lat": 45.754764,
+      "lng": 4.831958
+    },
+    {
+      "name": "Le Bouchon des Filles",
+      "note": "",
+      "address": "20 Rue Sergent Blandan, 69001 Lyon, Fransa",
+      "lat": 45.768674,
+      "lng": 4.82936
+    },
+    {
+      "name": "Le Café Des Fédérations",
+      "note": "",
+      "address": "9 Rue Major Martin, 69001 Lyon, Fransa",
+      "lat": 45.766547,
+      "lng": 4.832425
+    },
+    {
+      "name": "Le Bouchon des Cordeliers",
+      "note": "",
+      "address": "15 Rue Claudia, 69002 Lyon, Fransa",
+      "lat": 45.764372,
+      "lng": 4.837706
+    },
+    {
+      "name": "Daniel et Denise Créqui - Bouchon Lyonnais",
+      "note": "",
+      "address": "156 Rue de Créqui, 69003 Lyon, Fransa",
+      "lat": 45.762208,
+      "lng": 4.847222
+    },
+    {
+      "name": "Bouchon Les Lyonnais",
+      "note": "",
+      "address": "19 Rue de la Bombarde, 69005 Lyon, Fransa",
+      "lat": 45.761863,
+      "lng": 4.826214
+    },
+    {
+      "name": "La Clef de Voûte",
+      "note": "",
+      "address": "1 Pl. Chardonnet, 69001 Lyon, Fransa",
+      "lat": 45.770863,
+      "lng": 4.834365
+    },
+    {
+      "name": "Carmelo",
+      "note": "",
+      "address": "7 Rue Neuve, 69001 Lyon, Fransa",
+      "lat": 45.765313,
+      "lng": 4.834972
+    },
+    {
+      "name": "L'Entrecôte",
+      "note": "",
+      "address": "10 Rue de la République, 69001 Lyon, Fransa",
+      "lat": 45.765624,
+      "lng": 4.835743
+    },
+    {
+      "name": "Bartholomé",
+      "note": "Brunch",
+      "address": "38 Rue Sergent Blandan, 69001 Lyon, Fransa",
+      "lat": 45.768803,
+      "lng": 4.831204
+    },
+    {
+      "name": "Musée des Confluences",
+      "note": "",
+      "address": "86 Quai Perrache, 69002 Lyon, Fransa",
+      "lat": 45.732647,
+      "lng": 4.81824
+    },
+    {
+      "name": "HOTELO Lyon Charité",
+      "note": "",
+      "address": "86 Rue de la Charité, 69002 Lyon, Fransa",
+      "lat": 45.749329,
+      "lng": 4.829489
+    },
+    {
+      "name": "Notre-Dame de Fourvière Bazilikası",
+      "note": "",
+      "address": "8 Pl. de Fourvière, 69005 Lyon, Fransa",
+      "lat": 45.762334,
+      "lng": 4.821983
+    },
+    {
+      "name": "Notre Dame Katedrali",
+      "note": "",
+      "address": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, Fransa",
+      "lat": 48.852968,
+      "lng": 2.349902
+    },
+    {
+      "name": "Parc de la Tête d'Or",
+      "note": "",
+      "address": "69006 Lyon, Fransa",
+      "lat": 45.775597,
+      "lng": 4.850469
+    }
+  ]
+}

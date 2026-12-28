@@ -1,0 +1,189 @@
+{
+  "key": "budapest",
+  "title": "budapest🕺",
+  "count": 26,
+  "places": [
+    {
+      "name": "Forni di Napoli Bazilika",
+      "note": "",
+      "address": "Budapest, Október 6. u. 19, 1051 Macaristan",
+      "lat": 47.501841,
+      "lng": 19.050992
+    },
+    {
+      "name": "Vörösmarty Square",
+      "note": "christmas market",
+      "address": "Budapest, Vörösmarty tér 3, 1051 Macaristan",
+      "lat": 47.496483,
+      "lng": 19.050703
+    },
+    {
+      "name": "Sir Lancelot Medieval Restaurant",
+      "note": "",
+      "address": "Budapest, Podmaniczky u. 14, 1065 Macaristan",
+      "lat": 47.508179,
+      "lng": 19.056735
+    },
+    {
+      "name": "Aziz Stefan Bazilikası",
+      "note": "christmas market",
+      "address": "Budapest, Szent István tér 1, 1051 Macaristan",
+      "lat": 47.50089,
+      "lng": 19.053989
+    },
+    {
+      "name": "Molnár's kürtőskalács",
+      "note": "",
+      "address": "Budapest, Váci u 31, 1052 Macaristan",
+      "lat": 47.492647,
+      "lng": 19.053085
+    },
+    {
+      "name": "Retro Lángos Budapest",
+      "note": "",
+      "address": "Budapest, Bajcsy-Zsilinszky út 25, 1065 Macaristan",
+      "lat": 47.503227,
+      "lng": 19.05522
+    },
+    {
+      "name": "Retro Lángos Budapest",
+      "note": "",
+      "address": "Budapest, Vécsey u. 3, 1054 Macaristan",
+      "lat": 47.505289,
+      "lng": 19.049266
+    },
+    {
+      "name": "Street Food Karavan Budapest",
+      "note": "",
+      "address": "Budapest, Kazinczy u. 18, 1075 Macaristan",
+      "lat": 47.497153,
+      "lng": 19.063086
+    },
+    {
+      "name": "Szimpla Kert",
+      "note": "",
+      "address": "Budapest, Kazinczy u. 14, 1075 Macaristan",
+      "lat": 47.496965,
+      "lng": 19.063346
+    },
+    {
+      "name": "Pizza George",
+      "note": "",
+      "address": "Budapest, Egyetem tér 5, 1053 Macaristan",
+      "lat": 47.490942,
+      "lng": 19.058976
+    },
+    {
+      "name": "Fashion Street",
+      "note": "",
+      "address": "Budapest, Deák Ferenc u. 15, 1052 Macaristan",
+      "lat": 47.496771,
+      "lng": 19.052494
+    },
+    {
+      "name": "smashy burger | budapest",
+      "note": "",
+      "address": "Budapest, Baross u 4, 1085 Macaristan",
+      "lat": 47.489635,
+      "lng": 19.06309
+    },
+    {
+      "name": "MVM Dome",
+      "note": "",
+      "address": "",
+      "lat": 47.474202,
+      "lng": 19.100523
+    },
+    {
+      "name": "McDonald's",
+      "note": "",
+      "address": "Budapest, Teréz krt. 55, 1062 Macaristan",
+      "lat": 47.509917,
+      "lng": 19.057263
+    },
+    {
+      "name": "Güzel Sanatlar Müzesi",
+      "note": "",
+      "address": "Budapest, Szépművészeti Múzeum, Dózsa György út 41, 1146 Macaristan",
+      "lat": 47.515804,
+      "lng": 19.0769
+    },
+    {
+      "name": "City Park",
+      "note": "",
+      "address": "Budapeşte, 1146 Macaristan",
+      "lat": 47.515248,
+      "lng": 19.083016
+    },
+    {
+      "name": "Hősök tere",
+      "note": "",
+      "address": "Budapeşte, 1146 Macaristan",
+      "lat": 47.514943,
+      "lng": 19.077863
+    },
+    {
+      "name": "Buda Kalesi",
+      "note": "",
+      "address": "Budapest, Szent György tér, 1014 Macaristan",
+      "lat": 47.496205,
+      "lng": 19.039567
+    },
+    {
+      "name": "Matthias Kilisesi",
+      "note": "",
+      "address": "Budapest, Szentháromság tér 2, 1014 Macaristan",
+      "lat": 47.501954,
+      "lng": 19.034162
+    },
+    {
+      "name": "Balıkçı Tabyası",
+      "note": "",
+      "address": "Budapest, 1014 Macaristan",
+      "lat": 47.502183,
+      "lng": 19.034781
+    },
+    {
+      "name": "Macaristan Parlamento Binası",
+      "note": "",
+      "address": "Budapest, Kossuth Lajos tér 1-3, 1055 Macaristan",
+      "lat": 47.507121,
+      "lng": 19.045669
+    },
+    {
+      "name": "Budapeşte Merkez Hali",
+      "note": "",
+      "address": "Budapest, 1093 Macaristan",
+      "lat": 47.487085,
+      "lng": 19.058493
+    },
+    {
+      "name": "Budapest-Kelenföld",
+      "note": "",
+      "address": "Budapest, 1115 Macaristan",
+      "lat": 47.465171,
+      "lng": 19.021648
+    },
+    {
+      "name": "Budapest-Keleti",
+      "note": "",
+      "address": "Budapest, Kerepesi út 2-4, 1087 Macaristan",
+      "lat": 47.500442,
+      "lng": 19.083988
+    },
+    {
+      "name": "Teréz krt. 22",
+      "note": "",
+      "address": "Budapest, Teréz krt. 22, 1066 Macaristan",
+      "lat": 47.505907,
+      "lng": 19.062138
+    },
+    {
+      "name": "PHOTOAUTOMAT",
+      "note": "",
+      "address": "Budapest, Kazinczy u. 7, 1075 Macaristan",
+      "lat": 47.496516,
+      "lng": 19.063961
+    }
+  ]
+}

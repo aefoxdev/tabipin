@@ -1,0 +1,154 @@
+{
+  "key": "vienna",
+  "title": "vienna🎄",
+  "count": 21,
+  "places": [
+    {
+      "name": "adidas Brand Center Vienna",
+      "note": "",
+      "address": "Mariahilfer Str. 71, 1060 Wien, Avusturya",
+      "lat": 48.198371,
+      "lng": 16.351313
+    },
+    {
+      "name": "Rathausplatz",
+      "note": "",
+      "address": "Rathauspl., 1010 Wien, Avusturya",
+      "lat": 48.210646,
+      "lng": 16.358755
+    },
+    {
+      "name": "Fotoautomat",
+      "note": "",
+      "address": "1070 Vienna, Avusturya",
+      "lat": 48.203604,
+      "lng": 16.358701
+    },
+    {
+      "name": "Graben",
+      "note": "",
+      "address": "1010 Viyana, Avusturya",
+      "lat": 48.208678,
+      "lng": 16.36974
+    },
+    {
+      "name": "Popp & Kretschmer Modehandels GmbH",
+      "note": "",
+      "address": "Kärntner Str. 51, 1010 Wien, Avusturya",
+      "lat": 48.203408,
+      "lng": 16.370478
+    },
+    {
+      "name": "Café Landtmann",
+      "note": "",
+      "address": "Universitätsring 4, 1010 Wien, Avusturya",
+      "lat": 48.211547,
+      "lng": 16.361517
+    },
+    {
+      "name": "Bitzinger",
+      "note": "",
+      "address": "Albertinapl. 1, 1010 Wien, Avusturya",
+      "lat": 48.204096,
+      "lng": 16.368503
+    },
+    {
+      "name": "Viyana Devlet Operası",
+      "note": "",
+      "address": "Opernring 2, 1010 Wien, Avusturya",
+      "lat": 48.203431,
+      "lng": 16.369203
+    },
+    {
+      "name": "Avusturya Ulusal Kütüphanesi",
+      "note": "",
+      "address": "Josefsplatz 1, 1010 Wien, Avusturya",
+      "lat": 48.206261,
+      "lng": 16.366895
+    },
+    {
+      "name": "Demel Vienna cafe",
+      "note": "",
+      "address": "Kohlmarkt 14, 1010 Wien, Avusturya",
+      "lat": 48.208596,
+      "lng": 16.367218
+    },
+    {
+      "name": "Café Sacher",
+      "note": "",
+      "address": "Philharmoniker Str. 4, 1010 Wien, Avusturya",
+      "lat": 48.203946,
+      "lng": 16.369842
+    },
+    {
+      "name": "Albertina Müzesi",
+      "note": "",
+      "address": "Albertinapl. 1, 1010 Wien, Avusturya",
+      "lat": 48.204699,
+      "lng": 16.368182
+    },
+    {
+      "name": "Viyana Belediye Binası",
+      "note": "",
+      "address": "Friedrich-Schmidt-Platz 1, 1010 Wien, Avusturya",
+      "lat": 48.21097,
+      "lng": 16.356639
+    },
+    {
+      "name": "Sisi Museum",
+      "note": "",
+      "address": "Michaelerkuppel, 1010 Wien, Avusturya",
+      "lat": 48.207698,
+      "lng": 16.365938
+    },
+    {
+      "name": "Hofburg İmparatorluk Sarayı",
+      "note": "",
+      "address": "1010 Vienna, Avusturya",
+      "lat": 48.205658,
+      "lng": 16.36478
+    },
+    {
+      "name": "Viyana Sanat Tarihi Müzesi",
+      "note": "",
+      "address": "Maria-Theresien-Platz, 1010 Wien, Avusturya",
+      "lat": 48.203802,
+      "lng": 16.361787
+    },
+    {
+      "name": "Österreichische Galerie Belvedere",
+      "note": "",
+      "address": "Prinz-Eugen-Straße 27, 1030 Wien, Avusturya",
+      "lat": 48.191531,
+      "lng": 16.380914
+    },
+    {
+      "name": "Stephansplatz",
+      "note": "",
+      "address": "1010 Viyana, Avusturya",
+      "lat": 48.208733,
+      "lng": 16.373676
+    },
+    {
+      "name": "Figlmüller",
+      "note": "",
+      "address": "Bäckerstraße 6, 1010 Wien, Avusturya",
+      "lat": 48.209287,
+      "lng": 16.375549
+    },
+    {
+      "name": "Five Guys",
+      "note": "",
+      "address": "Graben 30, 1010 Wien, Avusturya",
+      "lat": 48.208484,
+      "lng": 16.370998
+    },
+    {
+      "name": "Wien Hauptbahnhof",
+      "note": "",
+      "address": "Am Hbf 1, 1100 Wien, Avusturya",
+      "lat": 48.185187,
+      "lng": 16.376597
+    }
+  ]
+}

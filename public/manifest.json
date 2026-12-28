@@ -1,0 +1,30 @@
+{
+  "name": "TabiPin — Dünya Seyahat Atlasım",
+  "short_name": "TabiPin",
+  "description": "Tokyo, Kyoto, Osaka, Budapeşte, Viyana, Paris ve Lyon için %100 çevrimdışı haritalı akıllı seyahat rehberi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#192F3A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "key": "paris",
+  "title": "Paris🥐🍷❤️‍🔥",
+  "count": 36,
+  "places": [
+    {
+      "name": "Au Bourguignon du Marais",
+      "note": "",
+      "address": "52 Rue François Miron, 75004 Paris, Fransa",
+      "lat": 48.85539,
+      "lng": 2.35754
+    },
+    {
+      "name": "Five Guys Opéra",
+      "note": "",
+      "address": "17/19 Bd des Capucines, 75002 Paris, Fransa",
+      "lat": 48.870291,
+      "lng": 2.331663
+    },
+    {
+      "name": "Pink Mamma",
+      "note": "",
+      "address": "20bis Rue de Douai, 75009 Paris, Fransa",
+      "lat": 48.881944,
+      "lng": 2.334469
+    },
+    {
+      "name": "Le Ju'",
+      "note": "",
+      "address": "16 Rue des Archives, 75004 Paris, Fransa",
+      "lat": 48.857691,
+      "lng": 2.354805
+    },
+    {
+      "name": "Pandora",
+      "note": "stitch charm ı bakıcam ",
+      "address": "132 Rue de Rennes, 75006 Paris, Fransa",
+      "lat": 48.846326,
+      "lng": 2.325787
+    },
+    {
+      "name": "Le Pain Retrouvé",
+      "note": "",
+      "address": "18 R. des Martyrs, 75009 Paris, Fransa",
+      "lat": 48.877719,
+      "lng": 2.339614
+    },
+    {
+      "name": "Tuileries Bahçesi",
+      "note": "",
+      "address": "75001 Paris, Fransa",
+      "lat": 48.863492,
+      "lng": 2.327494
+    },
+    {
+      "name": "Orangerie Müzesi",
+      "note": "",
+      "address": "Jardin des Tuileries, 75001 Paris, Fransa",
+      "lat": 48.863788,
+      "lng": 2.322672
+    },
+    {
+      "name": "Pont des Arts",
+      "note": "kilit🔒❤️‍🔥",
+      "address": "Pont des Arts, 75006 Paris, Fransa",
+      "lat": 48.858342,
+      "lng": 2.337508
+    },
+    {
+      "name": "Cathédrale Notre Dame",
+      "note": "İçeriye hala girilmiyor",
+      "address": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, Fransa",
+      "lat": 48.852985,
+      "lng": 2.349898
+    },
+    {
+      "name": "53 Rue des Trois Frères",
+      "note": "PhotoBooth",
+      "address": "53 Rue des Trois Frères, 75018 Paris, Fransa",
+      "lat": 48.885371,
+      "lng": 2.338734
+    },
+    {
+      "name": "Sainte Şapeli",
+      "note": "Le Marais e giderken uğranabilir",
+      "address": "10 Bd du Palais, 75001 Paris, Fransa",
+      "lat": 48.855375,
+      "lng": 2.344961
+    },
+    {
+      "name": "Carette",
+      "note": "Hot chocolate",
+      "address": "4 Pl. du Trocadéro et du 11 Novembre, 75016 Paris, Fransa",
+      "lat": 48.863707,
+      "lng": 2.287208
+    },
+    {
+      "name": "Ladurée",
+      "note": "Macaron",
+      "address": "75 Av. des Champs-Élysées, 75008 Paris, Fransa",
+      "lat": 48.870839,
+      "lng": 2.30319
+    },
+    {
+      "name": "Zafer Takı",
+      "note": "",
+      "address": "Pl. Charles de Gaulle, 75008 Paris, Fransa",
+      "lat": 48.873792,
+      "lng": 2.295027
+    },
+    {
+      "name": "Du Pain et des Idées",
+      "note": "Montmartre ye gideceğimiz gün kahvaltıyı burada edebiliriz. Evden burası metroyla 30 dk buradan montmartre metroyla 28 dk",
+      "address": "34 Rue Yves Toudic, 75010 Paris, Fransa",
+      "lat": 48.871245,
+      "lng": 2.36289
+    },
+    {
+      "name": "Angelina",
+      "note": "Louvre çıkışı hot chocolate-kruvasan/tatlı için olabilir fiyatı daha yüksek cafe carrousel e göre ",
+      "address": "226 Rue de Rivoli, 75001 Paris, Fransa",
+      "lat": 48.865202,
+      "lng": 2.328434
+    },
+    {
+      "name": "Café Carrousel",
+      "note": "Louvre dan çıktıktan sonra kahve-kruvasan için ideal 🥐☕️",
+      "address": "1 place des pyramides, 194 Rue de Rivoli, 75001 Paris, Fransa",
+      "lat": 48.863942,
+      "lng": 2.331832
+    },
+    {
+      "name": "Petit Palais",
+      "note": "NİLSUNUN HORGÖRDÜĞÜ ATAKANIN GETİRDİĞİ YER",
+      "address": "Av. Winston Churchill, 75008 Paris, France",
+      "lat": 48.866048,
+      "lng": 2.31459
+    },
+    {
+      "name": "Brasserie Dubillot",
+      "note": "Patates steak yiyen eleman",
+      "address": "222 Rue Saint-Denis, 75002 Paris, France",
+      "lat": 48.868087,
+      "lng": 2.351949
+    },
+    {
+      "name": "Maison de Victor Hugo",
+      "note": "Hugonun evi tolga abi 4e bas",
+      "address": "6 Pl. des Vosges, 75004 Paris, France",
+      "lat": 48.854826,
+      "lng": 2.366191
+    },
+    {
+      "name": "National Archives Museum - Hôtel de Soubise",
+      "note": "Beleş müze güzeldi içi",
+      "address": "60 Rue des Francs Bourgeois, 75003 Paris, France",
+      "lat": 48.860406,
+      "lng": 2.357789
+    },
+    {
+      "name": "Marché des Enfants Rouges",
+      "note": "Krep",
+      "address": "75003 Paris, France",
+      "lat": 48.862755,
+      "lng": 2.362
+    },
+    {
+      "name": "Starbucks",
+      "note": "",
+      "address": "3 Bd des Capucines, 75002 Paris, Fransa",
+      "lat": 48.8709,
+      "lng": 2.33378
+    },
+    {
+      "name": "Sacré-cœur Bazilikası",
+      "note": "",
+      "address": "35 Rue du Chevalier de la Barre, 75018 Paris, Fransa",
+      "lat": 48.886705,
+      "lng": 2.343104
+    },
+    {
+      "name": "Louvre Müzesi",
+      "note": "",
+      "address": "75001 Paris, Fransa",
+      "lat": 48.860611,
+      "lng": 2.337644
+    },
+    {
+      "name": "Palais Garnier",
+      "note": "",
+      "address": "Pl. de l'Opéra, 75009 Paris, Fransa",
+      "lat": 48.87197,
+      "lng": 2.331601
+    },
+    {
+      "name": "Panthéon",
+      "note": "",
+      "address": "Pl. du Panthéon, 75005 Paris, Fransa",
+      "lat": 48.846222,
+      "lng": 2.346414
+    },
+    {
+      "name": "Lüksemburg Bahçesi",
+      "note": "",
+      "address": "75006 Paris, Fransa",
+      "lat": 48.846614,
+      "lng": 2.336331
+    },
+    {
+      "name": "Av. des Champs-Élysées",
+      "note": "",
+      "address": "75008 Paris, Fransa",
+      "lat": 48.87296,
+      "lng": 2.297853
+    },
+    {
+      "name": "The LEGO® Store Paris Les Halles",
+      "note": "",
+      "address": "1 Pass. de la Canopée, 75001 Paris, Fransa",
+      "lat": 48.86155,
+      "lng": 2.347368
+    },
+    {
+      "name": "National Museum of Natural History",
+      "note": "",
+      "address": "57 Rue Cuvier, 75005 Paris, Fransa",
+      "lat": 48.841678,
+      "lng": 2.355928
+    },
+    {
+      "name": "Le Marais",
+      "note": "",
+      "address": "Paris, Fransa",
+      "lat": 48.861233,
+      "lng": 2.358189
+    },
+    {
+      "name": "Eyfel Kulesi",
+      "note": "",
+      "address": "Champ de Mars, 5 Av. Anatole France, 75007 Paris, Fransa",
+      "lat": 48.85837,
+      "lng": 2.294481
+    },
+    {
+      "name": "Montmartre",
+      "note": "",
+      "address": "75018 Paris, Fransa",
+      "lat": 48.886715,
+      "lng": 2.33889
+    },
+    {
+      "name": "22 Rue Vavin",
+      "note": "",
+      "address": "22 Rue Vavin, 75006 Paris, Fransa",
+      "lat": 48.843846,
+      "lng": 2.330205
+    }
+  ]
+}
