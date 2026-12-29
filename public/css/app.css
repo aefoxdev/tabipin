@@ -403,6 +403,7 @@ html, body {
   opacity: 0.95;
 }
 .tabi-pin-head {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -535,6 +536,202 @@ html, body {
 }
 .toast.hidden {
   display: none;
+}
+
+.tabi-pin.visited .tabi-pin-head {
+  opacity: 0.62;
+  filter: saturate(0.55);
+}
+.tabi-pin.favorite .tabi-pin-head {
+  box-shadow: 0 0 0 2.5px #F59E0B, 0 5px 14px rgba(245, 158, 11, 0.35);
+}
+.tabi-pin-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+.tabi-pin-badge.visited-badge {
+  background: #10B981;
+  left: -6px;
+  right: auto;
+}
+.tabi-pin-badge.fav-badge {
+  background: #F59E0B;
+}
+
+/* Pin Cluster Marker */
+.tabi-cluster-wrapper {
+  background: transparent;
+  border: none;
+}
+.tabi-cluster {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--cluster-color, #C54027);
+  color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(25, 47, 58, 0.32);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.tabi-cluster:hover {
+  transform: scale(1.1);
+}
+.tabi-cluster-star {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F59E0B;
+  color: #FFFFFF;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* Real-time GPS Blue Dot */
+.user-gps-wrapper {
+  background: transparent;
+  border: none;
+}
+.user-gps-dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.user-gps-core {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #2563EB;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.55);
+  z-index: 2;
+}
+.user-gps-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.42);
+  animation: gpsPulse 2s ease-out infinite;
+}
+@keyframes gpsPulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.map-fab.gps-active {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border-color: #1D4ED8 !important;
+}
+
+/* Dark Mode (Gece Modu) */
+html.dark {
+  --paper: #0F172A;
+  --ink: #F1F5F9;
+}
+html.dark body {
+  background: #0F172A;
+  color: #F1F5F9;
+}
+html.dark .side-panel,
+html.dark .mobile-sheet,
+html.dark .mobile-bottom-nav,
+html.dark .modal-card {
+  background: #0F172A;
+  border-color: #1E293B;
+  color: #F1F5F9;
+}
+html.dark .app-header,
+html.dark .mobile-top-bar,
+html.dark .district-banner {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: #1E293B;
+  color: #F1F5F9;
+}
+html.dark .bg-white,
+html.dark .bg-\[\#FAF9F5\],
+html.dark .bg-\[\#F3F2EC\],
+html.dark .bg-\[\#F1F0EA\],
+html.dark .bg-slate-50 {
+  background-color: #1E293B !important;
+  color: #F1F5F9;
+}
+html.dark .bg-slate-100 {
+  background-color: #334155 !important;
+  color: #E2E8F0;
+}
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-\[\#E5E3DA\] {
+  border-color: #334155 !important;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F8FAFC !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94A3B8 !important;
+}
+html.dark .city-btn,
+html.dark .icon-btn,
+html.dark .district-chip,
+html.dark .cat-chip,
+html.dark .map-fab {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-color: #334155;
+}
+html.dark .district-chip.active,
+html.dark .cat-chip.active {
+  background: #C54027;
+  color: #FFFFFF;
+  border-color: #C54027;
+}
+html.dark .nav-pill.active {
+  background: #0F172A;
+  color: #FB7185;
+}
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.06) saturate(0.88);
 }
 
 .leaflet-control-attribution {

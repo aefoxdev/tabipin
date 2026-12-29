@@ -1,8 +1,11 @@
 /**
- * mapEngine.js — 100% Offline-First Leaflet Map Engine for TabiPin
- * Serves bundled bilingual street maps (/tiles/{z}/{x}/{y}.jpg) up to Z15
- * with crisp overzoom to Z18 (zero blank tiles in Airplane Mode!),
- * plus seamless online Esri fallback if panning outside pre-downloaded areas.
+ * mapEngine.js — 100% Offline-First Leaflet Map Engine for TabiPin v4
+ * Features:
+ *  - Bundled bilingual offline street maps (./tiles/{z}/{x}/{y}.jpg) up to Z15 + smooth overzoom to Z18
+ *  - Real-time offline GPS location tracking (blue pulsing dot + accuracy ring)
+ *  - Zero-dependency screen-space pin clustering for dense cities (e.g., Tokyo 107 pins)
+ *  - Visited (✓) and Favorite (⭐) marker badges
+ *  - Outlier-safe city framing + pixel-accurate mobile bottom-sheet centering
  */
 
 const CATEGORY_EMOJI = {
@@ -16,6 +19,28 @@ const CATEGORY_EMOJI = {
   cafe: '☕',
   nature: '🌿',
 };
+
+export function distanceMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function formatDistance(meters) {
+  if (meters == null || !Number.isFinite(meters)) return '';
+  if (meters < 1000) return `${Math.round(meters / 10) * 10 || Math.round(meters)} m`;
+  return `${(meters / 1000).toFixed(1)} km`;
+}
+
+export function estimateWalkMin(meters) {
+  if (meters == null || !Number.isFinite(meters)) return 0;
+  return Math.max(1, Math.round(meters / 75));
+}
 
 // Custom Leaflet Layer: tries local bundled offline tile first, seamlessly falls back online if missing
 const OfflineFirstTileLayer = L.TileLayer.extend({
@@ -39,7 +64,6 @@ const OfflineFirstTileLayer = L.TileLayer.extend({
         triedFallback = true;
         tile.src = onlineUrl;
       } else {
-        // Subtle offline grid placeholder only if completely outside Japan offline bounds
         tile.src =
           'data:image/svg+xml;charset=UTF-8,' +
           encodeURIComponent(
@@ -55,12 +79,16 @@ const OfflineFirstTileLayer = L.TileLayer.extend({
 });
 
 export class MapEngine {
-  constructor(containerId, { onPinClick, onRouteClick, onMapClick }) {
+  constructor(containerId, { onPinClick, onRouteClick, onMapClick, onLocationUpdate }) {
     this.onPinClick = onPinClick;
     this.onRouteClick = onRouteClick;
     this.onMapClick = onMapClick;
+    this.onLocationUpdate = onLocationUpdate;
     this.showRoutes = true;
     this.pickCallback = null;
+    this.lastRenderArgs = null;
+    this.watchId = null;
+    this.userLocation = null;
 
     this.map = L.map(containerId, {
       zoomControl: false,
@@ -79,6 +107,7 @@ export class MapEngine {
 
     this.routesLayer = L.layerGroup().addTo(this.map);
     this.pinsLayer = L.layerGroup().addTo(this.map);
+    this.userLayer = L.layerGroup().addTo(this.map);
 
     this.map.on('click', (e) => {
       if (this.pickCallback) {
@@ -88,6 +117,13 @@ export class MapEngine {
         return;
       }
       if (this.onMapClick) this.onMapClick();
+    });
+
+    // Re-evaluate screen-space clusters smoothly on zoom
+    this.map.on('zoomend', () => {
+      if (this.lastRenderArgs) {
+        this._renderPinsOnly(this.lastRenderArgs.tripData, this.lastRenderArgs.opts);
+      }
     });
   }
 
@@ -108,36 +144,109 @@ export class MapEngine {
     }
   }
 
-  render(
-    tripData,
-    {
-      activeCityId = 'tokyo',
-      activeDistrictId = 'all',
-      activeCategory = 'all',
-      searchQuery = '',
-      selectedPinId = null,
-      selectedRouteId = null,
-    }
-  ) {
-    this.pinsLayer.clearLayers();
+  /* -------- OFFLINE-CAPABLE GPS TRACKING -------- */
+
+  locateUser({ flyTo = true } = {}) {
+    return new Promise((resolve, reject) => {
+      if (!('geolocation' in navigator)) {
+        reject(new Error('Tarayıcın GPS konumunu desteklemiyor.'));
+        return;
+      }
+
+      const handleSuccess = (pos) => {
+        const loc = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy || 30,
+        };
+        this.userLocation = loc;
+        this._drawUserLocation(loc);
+        if (this.onLocationUpdate) this.onLocationUpdate(loc);
+        if (flyTo) {
+          this.map.flyTo([loc.lat, loc.lng], Math.max(this.map.getZoom(), 15), { duration: 0.7 });
+        }
+        resolve(loc);
+      };
+
+      const handleError = (err) => {
+        const msg =
+          err.code === 1
+            ? 'Konum izni reddedildi.'
+            : err.code === 2
+            ? 'GPS sinyali alınamıyor (açık alana çık veya konum servisini aç).'
+            : 'Konum zaman aşımına uğradı.';
+        reject(new Error(msg));
+      };
+
+      navigator.geolocation.getCurrentPosition(handleSuccess, handleError, {
+        enableHighAccuracy: true,
+        timeout: 12000,
+        maximumAge: 15000,
+      });
+
+      if (this.watchId == null) {
+        this.watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const loc = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy || 30,
+            };
+            this.userLocation = loc;
+            this._drawUserLocation(loc);
+            if (this.onLocationUpdate) this.onLocationUpdate(loc);
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 }
+        );
+      }
+    });
+  }
+
+  _drawUserLocation(loc) {
+    this.userLayer.clearLayers();
+    if (!loc) return;
+
+    const radius = Math.min(Math.max(loc.accuracy || 25, 15), 250);
+    L.circle([loc.lat, loc.lng], {
+      radius,
+      color: '#2563EB',
+      weight: 1.5,
+      fillColor: '#3B82F6',
+      fillOpacity: 0.14,
+      interactive: false,
+    }).addTo(this.userLayer);
+
+    const userIcon = L.divIcon({
+      className: 'user-gps-wrapper',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      html: `<div class="user-gps-dot"><span class="user-gps-pulse"></span><span class="user-gps-core"></span></div>`,
+    });
+
+    L.marker([loc.lat, loc.lng], {
+      icon: userIcon,
+      zIndexOffset: 2000,
+      interactive: false,
+    }).addTo(this.userLayer);
+  }
+
+  /* -------- RENDER ROUTES + CLUSTERED PINS -------- */
+
+  render(tripData, opts = {}) {
+    this.lastRenderArgs = { tripData, opts };
+    this._renderRoutesOnly(tripData, opts);
+    this._renderPinsOnly(tripData, opts);
+  }
+
+  _renderRoutesOnly(tripData, opts) {
+    const { activeCityId = 'tokyo', activeDistrictId = 'all', selectedRouteId = null } = opts;
     this.routesLayer.clearLayers();
 
     const cityPins = tripData.pins.filter((p) => p.cityId === activeCityId);
     const cityRoutes = tripData.routes.filter((r) => r.cityId === activeCityId);
-    const districtMap = Object.fromEntries(tripData.districts.map((d) => [d.id, d]));
     const pinMap = Object.fromEntries(cityPins.map((p) => [p.id, p]));
-    const q = (searchQuery || '').trim().toLocaleLowerCase('tr-TR');
 
-    const matchesFilter = (pin) => {
-      if (activeCategory !== 'all' && pin.category !== activeCategory) return false;
-      if (q) {
-        const hay = `${pin.name} ${pin.subtitle || ''} ${pin.summary || ''} ${pin.address || ''} ${(pin.highlights || []).map((h) => h.title + ' ' + h.detail).join(' ')}`.toLocaleLowerCase('tr-TR');
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    };
-
-    // 1. Render Routes for Active City
     for (const route of cityRoutes) {
       const fromPin = pinMap[route.fromPinId];
       const toPin = pinMap[route.toPinId];
@@ -211,59 +320,185 @@ export class MapEngine {
         });
       }
     }
+  }
 
-    // 2. Render Pins for Active City (compact mode when >24 pins visible so map stays clean!)
+  _renderPinsOnly(tripData, opts) {
+    const {
+      activeCityId = 'tokyo',
+      activeDistrictId = 'all',
+      activeCategory = 'all',
+      statusFilter = 'all',
+      searchQuery = '',
+      selectedPinId = null,
+      visitedMap = {},
+      favoritesMap = {},
+    } = opts;
+
+    this.pinsLayer.clearLayers();
+
+    const cityPins = tripData.pins.filter((p) => p.cityId === activeCityId);
+    const districtMap = Object.fromEntries(tripData.districts.map((d) => [d.id, d]));
+    const q = (searchQuery || '').trim().toLocaleLowerCase('tr-TR');
+
+    const matchesFilter = (pin) => {
+      if (activeCategory !== 'all' && pin.category !== activeCategory) return false;
+      if (statusFilter === 'favorites' && !favoritesMap[pin.id]) return false;
+      if (statusFilter === 'visited' && !visitedMap[pin.id]) return false;
+      if (statusFilter === 'unvisited' && visitedMap[pin.id]) return false;
+      if (q) {
+        const hay = `${pin.name} ${pin.subtitle || ''} ${pin.summary || ''} ${pin.address || ''} ${pin.hours || ''} ${(pin.highlights || []).map((h) => h.title + ' ' + h.detail).join(' ')}`.toLocaleLowerCase('tr-TR');
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+
     const sortedPins = [...cityPins].sort((a, b) => a.order - b.order);
-    const visibleMatches = sortedPins.filter(
-      (p) => (activeDistrictId === 'all' || p.districtId === activeDistrictId) && matchesFilter(p)
-    );
-    const useCompact = visibleMatches.length > 22;
+    const matchingPins = sortedPins.filter((p) => matchesFilter(p) || selectedPinId === p.id);
+    const visibleActivePins = matchingPins.filter((p) => activeDistrictId === 'all' || p.districtId === activeDistrictId);
 
-    for (const pin of sortedPins) {
-      if (!matchesFilter(pin) && selectedPinId !== pin.id) continue;
+    const zoom = this.map.getZoom();
+    const shouldCluster = zoom <= 14 && visibleActivePins.length > 16 && !q;
+    const useCompact = visibleActivePins.length > 22;
 
-      const dist = districtMap[pin.districtId];
-      const color = dist?.color || '#C54027';
-      const emoji = CATEGORY_EMOJI[pin.category] || '📍';
+    if (shouldCluster) {
+      const cellSize = 44; // pixels
+      const cells = new Map();
+      const singlePins = [];
+
+      for (const pin of matchingPins) {
+        const isSelected = selectedPinId === pin.id;
+        const isDimmed = activeDistrictId !== 'all' && pin.districtId !== activeDistrictId && !isSelected;
+        if (isSelected || isDimmed) {
+          singlePins.push({ pin, isSelected, isDimmed });
+          continue;
+        }
+        const pt = this.map.project([pin.lat, pin.lng], zoom);
+        const key = `${Math.floor(pt.x / cellSize)}:${Math.floor(pt.y / cellSize)}`;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(pin);
+      }
+
+      for (const group of cells.values()) {
+        if (group.length === 1) {
+          singlePins.push({ pin: group[0], isSelected: false, isDimmed: false });
+        } else {
+          const avgLat = group.reduce((s, p) => s + p.lat, 0) / group.length;
+          const avgLng = group.reduce((s, p) => s + p.lng, 0) / group.length;
+          const dist = districtMap[group[0].districtId];
+          const color = dist?.color || '#C54027';
+          const favCount = group.filter((p) => favoritesMap[p.id]).length;
+
+          const clusterIcon = L.divIcon({
+            className: 'tabi-cluster-wrapper',
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
+            html: `<div class="tabi-cluster" style="--cluster-color:${color}">
+              <span>${group.length}</span>
+              ${favCount ? `<span class="tabi-cluster-star">★</span>` : ''}
+            </div>`,
+          });
+
+          const cm = L.marker([avgLat, avgLng], {
+            icon: clusterIcon,
+            zIndexOffset: 380,
+          }).addTo(this.pinsLayer);
+
+          cm.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            const bounds = L.latLngBounds(group.map((p) => [p.lat, p.lng]));
+            if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
+              this.map.flyTo([avgLat, avgLng], Math.min(zoom + 2, 16), { duration: 0.55 });
+            } else {
+              this.map.flyToBounds(bounds, {
+                paddingTopLeft: [50, 140],
+                paddingBottomRight: [50, 120],
+                maxZoom: Math.max(zoom + 2, 15),
+                duration: 0.55,
+              });
+            }
+          });
+        }
+      }
+
+      for (const item of singlePins) {
+        this._addPinMarker(item.pin, {
+          dist: districtMap[item.pin.districtId],
+          isSelected: item.isSelected,
+          isDimmed: item.isDimmed,
+          isVisited: Boolean(visitedMap[item.pin.id]),
+          isFavorite: Boolean(favoritesMap[item.pin.id]),
+          useCompact,
+          showLabel: item.isSelected || (Boolean(q) && visibleActivePins.length <= 12),
+        });
+      }
+      return;
+    }
+
+    for (const pin of matchingPins) {
       const isSelected = selectedPinId === pin.id;
       const isDimmed = activeDistrictId !== 'all' && pin.districtId !== activeDistrictId && !isSelected;
-      const showLabel = isSelected || (!useCompact && activeDistrictId !== 'all') || (Boolean(q) && visibleMatches.length <= 12);
+      const showLabel = isSelected || (!useCompact && activeDistrictId !== 'all') || (Boolean(q) && visibleActivePins.length <= 12);
 
-      const html = `
-        <div class="tabi-pin ${useCompact && !isSelected ? 'compact' : ''} ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}" style="--pin-color:${color}">
-          <div class="tabi-pin-head">
-            ${!useCompact || isSelected ? `<span class="tabi-pin-order">${pin.order}</span>` : ''}
-            <span class="tabi-pin-emoji">${emoji}</span>
-          </div>
-          <div class="tabi-pin-tail"></div>
-          ${showLabel ? `<div class="tabi-pin-label">${this._escape(pin.name)}</div>` : ''}
-        </div>
-      `;
-
-      const markerIcon = L.divIcon({
-        className: 'tabi-pin-wrapper',
-        iconSize: [0, 0],
-        html,
-      });
-
-      const marker = L.marker([pin.lat, pin.lng], {
-        icon: markerIcon,
-        zIndexOffset: isSelected ? 1000 : isDimmed ? 30 : pin.origin === 'diary' ? 450 : 250 + pin.order,
-      }).addTo(this.pinsLayer);
-
-      marker.on('click', (e) => {
-        L.DomEvent.stopPropagation(e);
-        if (this.onPinClick) this.onPinClick(pin.id);
+      this._addPinMarker(pin, {
+        dist: districtMap[pin.districtId],
+        isSelected,
+        isDimmed,
+        isVisited: Boolean(visitedMap[pin.id]),
+        isFavorite: Boolean(favoritesMap[pin.id]),
+        useCompact,
+        showLabel,
       });
     }
   }
 
+  _addPinMarker(pin, { dist, isSelected, isDimmed, isVisited, isFavorite, useCompact, showLabel }) {
+    const color = dist?.color || '#C54027';
+    const emoji = CATEGORY_EMOJI[pin.category] || '📍';
+
+    const html = `
+      <div class="tabi-pin ${useCompact && !isSelected ? 'compact' : ''} ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''} ${isVisited && !isSelected ? 'visited' : ''} ${isFavorite ? 'favorite' : ''}" style="--pin-color:${color}">
+        <div class="tabi-pin-head">
+          ${!useCompact || isSelected ? `<span class="tabi-pin-order">${pin.order}</span>` : ''}
+          <span class="tabi-pin-emoji">${emoji}</span>
+          ${isVisited ? `<span class="tabi-pin-badge visited-badge">✓</span>` : ''}
+          ${isFavorite ? `<span class="tabi-pin-badge fav-badge">★</span>` : ''}
+        </div>
+        <div class="tabi-pin-tail"></div>
+        ${showLabel ? `<div class="tabi-pin-label">${this._escape(pin.name)}</div>` : ''}
+      </div>
+    `;
+
+    const markerIcon = L.divIcon({
+      className: 'tabi-pin-wrapper',
+      iconSize: [0, 0],
+      html,
+    });
+
+    const marker = L.marker([pin.lat, pin.lng], {
+      icon: markerIcon,
+      zIndexOffset: isSelected ? 1000 : isFavorite ? 650 : isDimmed ? 30 : isVisited ? 120 : pin.origin === 'diary' ? 450 : 250 + pin.order,
+    }).addTo(this.pinsLayer);
+
+    marker.on('click', (e) => {
+      L.DomEvent.stopPropagation(e);
+      if (this.onPinClick) this.onPinClick(pin.id);
+    });
+  }
+
   focusCity(city, cityPins) {
     if (cityPins && cityPins.length >= 2) {
-      const bounds = L.latLngBounds(cityPins.map((p) => [p.lat, p.lng]));
+      // Exclude extreme geographic outliers (>16 km from city center, e.g. Tama Outlet 28km away)
+      let corePins = cityPins;
+      if (city?.center) {
+        const nearby = cityPins.filter(
+          (p) => distanceMeters(city.center[0], city.center[1], p.lat, p.lng) <= 16000
+        );
+        if (nearby.length >= 2) corePins = nearby;
+      }
+      const bounds = L.latLngBounds(corePins.map((p) => [p.lat, p.lng]));
       this.map.flyToBounds(bounds, {
-        paddingTopLeft: [40, 120],
-        paddingBottomRight: [40, 90],
+        paddingTopLeft: [40, 125],
+        paddingBottomRight: [40, 95],
         maxZoom: 14,
         duration: 0.75,
       });
@@ -275,7 +510,14 @@ export class MapEngine {
   focusDistrict(district, pins) {
     const distPins = pins.filter((p) => p.districtId === district.id);
     if (distPins.length >= 2) {
-      const bounds = L.latLngBounds(distPins.map((p) => [p.lat, p.lng]));
+      let corePins = distPins;
+      if (district.center) {
+        const nearby = distPins.filter(
+          (p) => distanceMeters(district.center[0], district.center[1], p.lat, p.lng) <= 16000
+        );
+        if (nearby.length >= 2) corePins = nearby;
+      }
+      const bounds = L.latLngBounds(corePins.map((p) => [p.lat, p.lng]));
       this.map.flyToBounds(bounds, {
         paddingTopLeft: [46, 150],
         paddingBottomRight: [46, 125],
@@ -294,7 +536,11 @@ export class MapEngine {
     const isMobile = window.innerWidth < 900;
     const targetZoom = Math.min(Math.max(this.map.getZoom(), 15), 16);
     if (isMobile) {
-      this.map.flyTo([pin.lat - 0.0022, pin.lng], targetZoom, { duration: 0.65 });
+      // Pixel-accurate offset so pin stays centered above the mobile bottom sheet at any zoom/latitude
+      const projected = this.map.project([pin.lat, pin.lng], targetZoom);
+      projected.y += Math.round(window.innerHeight * 0.21);
+      const shifted = this.map.unproject(projected, targetZoom);
+      this.map.flyTo(shifted, targetZoom, { duration: 0.65 });
     } else {
       this.map.flyTo([pin.lat, pin.lng], targetZoom, { duration: 0.65 });
     }

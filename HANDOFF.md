@@ -1,6 +1,6 @@
-# TabiPin — Cloud Devir & Devam Özeti
+# TabiPin — Proje Devir & Devam Özeti (v4)
 
-Bu dosya, herhangi bir Antigravity Cloud / uzak oturumun projeyi tek seferde eksiksiz devralması için hazırlanmıştır.
+Bu konuşmada kişisel **TabiPin** akıllı seyahat günlüğü ve %100 çevrimdışı dünya atlası uygulaması üzerinde çalışmaya devam ediyoruz.
 
 ## 1. Repo & Canlı Yayın (Tek Kaynak)
 - **GitHub Repo:** `https://github.com/aefoxdev/tabipin` (`main` dalı)
@@ -9,32 +9,28 @@ Bu dosya, herhangi bir Antigravity Cloud / uzak oturumun projeyi tek seferde eks
 - **Yerel Geliştirme (opsiyonel):** `python3 server.py 8765`
 
 ## 2. Mimari & Çevrimdışı (Offline) Kuralları
-- **Sıfır build / sıfır dış CDN:** Tüm kütüphaneler (`Leaflet`, `Tailwind`, `Lucide`) `public/vendor/` altında yereldir; `public/index.html` içinde dış CDN linki yoktur.
-- **Göreli yollar zorunlu:** GitHub Pages `/tabipin/` alt yolunda çalıştığı için tüm asset, veri (`./data/trip.json`), Service Worker (`./sw.js`) ve harita karo (`./tiles/{z}/{x}/{y}.jpg`) yolları mutlaka `./` göreli olmalıdır.
-- **Çevrimdışı Haritalar:** `download_offline_tiles.py` ile Esri World Street Map (İngilizce+Japonca) Z11–Z15 karoları indirilmiştir (`public/tiles/`, `maxNativeZoom: 15`, Z18'e pürüzsüz yakınlaştırma). Toplam **1.114 karo (35.09 MB)** `public/tiles/manifest.json` üzerinden cihaza tek tıkla (şehir bazlı veya tümü) önbelleğe alınır.
-- **Dosya & Önbellek Senkronizasyon Kuralları:**
-  1. Veri değişikliği yaptığında hem `data/trip.json` hem `public/data/trip.json` dosyalarını birebir güncel tut ve `trip.updatedAt` ISO tarihini mutlaka ilerlet (böylece telefonlardaki `localStorage` otomatik güncellenir).
-  2. `public/` içindeki HTML/CSS/JS dosyaları değiştiğinde `public/sw.js` içindeki `SHELL_CACHE` sürümünü artır (şu an `tabipin-shell-v5`, karo önbelleği `tabipin-tiles-v3`).
+- **Sıfır build / sıfır dış CDN:** Tüm kütüphaneler (`Leaflet`, `Tailwind`, `Lucide`) `public/vendor/` altında yereldir.
+- **Göreli yollar zorunlu:** Tüm asset, veri (`./data/trip.json`), Service Worker (`./sw.js`) ve harita karo (`./tiles/{z}/{x}/{y}.jpg`) yolları `./` görelidir.
+- **Çevrimdışı Haritalar:** `download_offline_tiles.py` ile Esri World Street Map karoları indirilmiştir (`public/tiles/`, `maxNativeZoom: 15`, Z18'e pürüzsüz yakınlaştırma). Toplam **1.155 karo (36.28 MB)** ile **225/225 pin %100 Z15 kapsanır** (Odaiba + Mitsui Outlet Tama + Avrupa Z9–Z10 genel görünüm dahil).
+- **Kayıpsız Birleştirme (`store.js`):** Temel `trip.json` ile cihazdaki yerel değişiklikler (`tabipin_user_overlay_v1`: gidildi, favori, pin düzenleme/ekleme, notlar, harcamalar, kurlar) ayrı tutulur; GitHub güncellemesi yerel verileri asla silmez.
+- **Senkronizasyon Kuralları:**
+  1. Veri değişikliğinde hem `data/trip.json` hem `public/data/trip.json` birebir güncel tutulur ve `trip.updatedAt` ilerletilir.
+  2. `public/` HTML/CSS/JS değişikliklerinde `public/sw.js` içindeki `SHELL_CACHE` sürümü artırılır (şu an `tabipin-shell-v6`, karo önbelleği `tabipin-tiles-v3`).
 
-## 3. Mevcut Veri Envanteri (7 Şehir • 35 Semt • 226 Pin • 25 Rota)
-- **Tokyo:** 9 semt, 108 pin (103 yerlik Google Maps listesi + Gün 1: APA Hotel PRIDE Akasaka Kokkaigijidomae → Chiyoda/Otemachi/Hanzomon → Tokyo Skytree → LIFE Market → Sumida Nehir Pikniği; Gün 2: Ginza Hattı → Shibuya Sky → Tax-Free AVM)
-- **Kyoto:** 6 semt, 10 pin, 9 rota (detaylı rehber + Shinkansen/JR ipuçları)
-- **Osaka:** 5 semt, 10 pin, 9 rota (detaylı rehber + Midosuji/Nankai ipuçları)
-- **Budapeşte:** 4 semt, 26 pin (Google Maps listesi + kişisel notlar)
-- **Viyana:** 3 semt, 21 pin (Google Maps listesi)
-- **Paris:** 5 semt, 36 pin (Google Maps listesi + tüm kişisel notlar)
-- **Lyon:** 3 semt, 15 pin (Google Maps listesi)
-- Ham Google Maps dışa aktarımları `data/gmaps_imports/` altında, birleştirici betik `build_world_trip.py` içindedir.
+## 3. Mevcut Veri Envanteri (7 Şehir • 35 Semt • 225 Pin • 39 Rota)
+- **🗼 Tokyo:** 9 semt, 107 pin, 7 rota (çift Skytree temizlendi, kategori düzeltmeleri + saat/rezervasyon notları)
+- **⛩️ Kyoto:** 6 semt, 10 pin, 9 rota
+- **🐙 Osaka:** 5 semt, 10 pin, 9 rota
+- **🕺 Budapeşte:** 4 semt, 26 pin, 4 rota (+ AB Tax-Free & saatler)
+- **🎄 Viyana:** 3 semt, 21 pin, 3 rota (+ AB Tax-Free & saatler)
+- **🥐 Paris:** 5 semt, 36 pin, 4 rota (+ Détaxe & saatler)
+- **🍷 Lyon:** 3 semt, 15 pin, 3 rota (+ saatler)
 
-## 4. Mevcut Özellikler
-- 7 şehirli kaydırılabilir üst seçici, semt filtreleri ve semte tıklayınca haritada odaklanma
-- Anlık tüm şehirler arası arama (`Semt, mekân, not ara`) + kategori filtreleri (`Yemek`, `Bar`, `Kafe`, `Alışveriş`, `Gezi`, `Market`, `Otel`)
-- Pine tıklayınca: kişisel notlar, Tax-Free / indirimli marka kartları, adım adım metro/aktarma ("şuna bin, şurada in"), Google Maps yol tarifi, hızlı not/indirim ekleme
-- Her şehre özel `+ Semt Ekle` (haritadan konum seçmeli) + `Günlük +` (Gemini 4 Hydrogen structured output + çevrimdışı yerel ayrıştırıcı)
-- iOS/Android ana ekranı için PNG PWA ikonları (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)
-
-## 5. Çalışma Tercihleri
-- İletişim dili: doğal, net ve kısa Türkçe.
-- Kullanıcı yeni günlük notu, otel, vergi iadesi/indirim bilgisi veya yeni Google Maps liste linki attığında:
-  1. Veriyi semt/kategori/ulaşım detaylarıyla `data/trip.json` + `public/data/trip.json` içine (ve yeni şehir geldiyse `download_offline_tiles.py` ile çevrimdışı harita karolarına) ekle.
-  2. Değişikliği `aefoxdev/tabipin` reposunun `main` dalına doğrudan commit & push et ki `https://aefoxdev.github.io/tabipin/` ~30 saniyede kullanıcının telefonunda otomatik güncellensin.
+## 4. Mevcut Özellikler (v4)
+- 7 şehirli seçici, semt/kategori/durum (`⭐ Favori`, `⏳ Gidilmedi`, `✓ Gidildi`) filtreleri ve haritada otomatik **pin kümeleme**
+- **Çevrimdışı GPS** ("Konumum" mavi nokta + pinlere anlık mesafe/yürüyüş süresi + **📍 Yakınımda** sıralaması)
+- **📅 Gün Gün Plan (Itinerary)** görünümü + havuzdan tek tıkla gün atama
+- **Pin Düzenle / Haritadan Konum Taşı** + **➕ Haritadan Hızlı Pin Ekle** + `+ Semt Ekle` + 7 şehirli `Günlük +` (Gemini AI + çevrimdışı ayrıştırıcı)
+- **Mobilde harita üstü anlık 7 şehir araması** + **🌙 Gece Modu (Dark Mode)**
+- **¥/€ Çevrimdışı Araçlar:** JPY/EUR/TRY kur çevirici, Japonya **5.500¥ Tax-Free %10 hesaplayıcı** ve şehir/seyahat bazlı **Harcama Defteri**
+- Google Maps için hem **Mekân Kartı** (`search/?api=1&query=...`) hem **Yol Tarifi** (`dir/?api=1...`) butonları

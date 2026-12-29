@@ -50,12 +50,18 @@
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Offline Hazır
                 </button>
               </div>
-              <p id="trip-meta" class="text-[11px] text-slate-500 truncate">7 şehir • 226 pin</p>
+              <p id="trip-meta" class="text-[11px] text-slate-500 truncate">7 şehir • 225 pin</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-sync" title="Güncel Rehberi Yenile" class="icon-btn">
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-tools" title="Kur Çevirici, Tax-Free & Harcama Defteri" class="icon-btn font-bold text-xs">
+              ¥/€
+            </button>
+            <button id="btn-dark-mode" title="Gece / Gündüz Modu" class="icon-btn">
+              <i data-lucide="moon" class="w-4 h-4"></i>
+            </button>
+            <button id="btn-sync" title="Güncel Rehberi Yenile (Notların Korunur)" class="icon-btn">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
             <button id="btn-settings" title="Çevrimdışı Harita & Ayarlar" class="icon-btn">
@@ -72,14 +78,14 @@
         <!-- Instant Search Input -->
         <div class="mt-2.5 relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="search" placeholder="Semt, mekân, not ara (örn: bar, pokemon, kilit, christmas)..." class="w-full pl-8 pr-8 py-2 rounded-xl bg-[#F3F2EC] border border-[#E5E3DA] text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#C54027] transition" />
+          <input id="search-input" type="search" placeholder="Semt, mekân, not ara (örn: bar, pokemon, kilit, şnitzel)..." class="w-full pl-8 pr-8 py-2 rounded-xl bg-[#F3F2EC] border border-[#E5E3DA] text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#C54027] transition" />
           <button id="btn-clear-search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[11px]">×</button>
         </div>
 
         <!-- Desktop Tabs inside Left Panel -->
         <nav class="desktop-tabs mt-2.5 grid grid-cols-4 gap-1 p-1 bg-[#F1F0EA] rounded-xl">
           <button data-tab="districts" class="nav-pill active">Semtler</button>
-          <button data-tab="guide" class="nav-pill">Liste</button>
+          <button data-tab="guide" class="nav-pill">Liste / Plan</button>
           <button data-tab="diary" class="nav-pill">Günlük +</button>
           <button data-tab="detail" class="nav-pill">Detay</button>
         </nav>
@@ -94,19 +100,32 @@
     <main id="map-stage" class="map-stage">
       <!-- Floating Top Overlays -->
       <div class="map-top-overlay">
-        <!-- Mobile Top Bar with Scrollable 7-City Switcher + Offline/Settings -->
+        <!-- Mobile Top Bar with Scrollable 7-City Switcher + Search/Tools/Settings -->
         <div class="mobile-top-bar">
           <div id="mobile-city-switcher" class="flex items-center gap-1 flex-1 min-w-0 overflow-x-auto no-scrollbar">
             <!-- Populated dynamically -->
           </div>
           <div class="flex items-center gap-1 shrink-0 pl-1 border-l border-slate-200/80">
-            <button id="btn-mobile-offline" title="Çevrimdışı Harita" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200 active:scale-95">
-              <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
+            <button id="btn-mobile-search" title="Hızlı Ara" class="w-8 h-8 rounded-full bg-white text-slate-700 flex items-center justify-center border border-slate-200 active:scale-95">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
             </button>
-            <button id="btn-mobile-settings" title="Ayarlar" class="w-8 h-8 rounded-full bg-white text-slate-700 flex items-center justify-center border border-slate-200 active:scale-95">
+            <button id="btn-mobile-tools" title="Kur & Bütçe" class="w-8 h-8 rounded-full bg-amber-50 text-amber-800 flex items-center justify-center border border-amber-200 text-[10px] font-extrabold active:scale-95">
+              ¥/€
+            </button>
+            <button id="btn-mobile-settings" title="Çevrimdışı Harita & Ayarlar" class="w-8 h-8 rounded-full bg-white text-slate-700 flex items-center justify-center border border-slate-200 active:scale-95">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             </button>
           </div>
+        </div>
+
+        <!-- Mobile Floating Search Drawer (Right on Map!) -->
+        <div id="mobile-search-bar" class="hidden pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg p-2 space-y-2">
+          <div class="relative flex items-center gap-1.5">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
+            <input id="mobile-search-input" type="search" placeholder="7 şehirde ara (mekân, semt, not)..." class="w-full pl-8 pr-8 py-2 rounded-xl bg-[#F3F2EC] border border-[#E5E3DA] text-xs text-slate-900 focus:outline-none focus:border-[#C54027]" />
+            <button id="btn-close-mobile-search" class="px-2 py-1.5 rounded-xl text-[11px] font-bold text-slate-500 hover:bg-slate-100 shrink-0">Kapat</button>
+          </div>
+          <div id="mobile-search-results" class="hidden max-h-56 overflow-y-auto space-y-1.5"></div>
         </div>
 
         <!-- Horizontal District Filter Chips for Active City -->
@@ -114,7 +133,7 @@
           <!-- Populated dynamically -->
         </div>
 
-        <!-- Category Quick Filter Chips -->
+        <!-- Category & Status Quick Filter Chips -->
         <div id="category-chips" class="category-chips no-scrollbar">
           <!-- Populated dynamically -->
         </div>
@@ -126,7 +145,7 @@
 
         <!-- Pick Coordinate Hint Banner -->
         <div id="pick-mode-banner" class="hidden pointer-events-auto px-3.5 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-lg flex items-center justify-between gap-2 max-w-md">
-          <span>📍 Yeni semtin konumunu seçmek için haritada bir noktaya dokun</span>
+          <span id="pick-mode-text">📍 Konumu seçmek için haritada bir noktaya dokun</span>
           <button id="btn-cancel-pick" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px]">İptal</button>
         </div>
       </div>
@@ -136,6 +155,12 @@
 
       <!-- Map Right Floating Controls -->
       <div class="map-controls">
+        <button id="btn-gps-locate" title="Konumumu Göster (Çevrimdışı GPS)" class="map-fab">
+          <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-quick-add-pin" title="Haritaya Hızlı Pin Ekle" class="map-fab">
+          <i data-lucide="map-pin-plus" class="w-4 h-4"></i>
+        </button>
         <button id="btn-fit-all" title="Aktif Şehrin Tümünü Göster" class="map-fab">
           <i data-lucide="maximize-2" class="w-4 h-4"></i>
         </button>
@@ -173,8 +198,8 @@
         <span>Semtler</span>
       </button>
       <button data-mobile-tab="guide" class="mobile-nav-item">
-        <i data-lucide="list-filter" class="w-5 h-5"></i>
-        <span>Liste</span>
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span>Liste/Plan</span>
       </button>
       <button data-mobile-tab="diary" class="mobile-nav-item">
         <i data-lucide="plus-circle" class="w-5 h-5"></i>
@@ -200,9 +225,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="text-[11px] font-bold text-slate-700">Şehir</label>
-            <select id="nd-city" name="cityId" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-              <!-- Populated dynamically from state.data.cities -->
-            </select>
+            <select id="nd-city" name="cityId" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold"></select>
           </div>
           <div>
             <label class="text-[11px] font-bold text-slate-700">Renk & Emoji</label>
@@ -250,6 +273,131 @@
     </div>
   </div>
 
+  <!-- ADD / EDIT PIN MODAL -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h2 id="pin-modal-title" class="font-display font-bold text-base text-slate-900">Pini Düzenle</h2>
+          <p id="pin-modal-subtitle" class="text-xs text-slate-500">Ad, kategori, gün, saat ve harita konumunu güncelle</p>
+        </div>
+        <button id="btn-close-pin-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="pin-form" class="space-y-3 py-4 max-h-[72vh] overflow-y-auto">
+        <input type="hidden" id="pf-id" name="id" />
+        <input type="hidden" id="pf-city" name="cityId" />
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700">Mekân Adı *</label>
+          <input id="pf-name" name="name" required placeholder="Örn: Ichiran Ramen Shibuya" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-slate-700">Kategori</label>
+            <select id="pf-category" name="category" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <option value="food">🍜 Yemek</option>
+              <option value="cafe">☕ Kafe</option>
+              <option value="bar">🍹 Bar</option>
+              <option value="landmark">🗼 Gezi / Müze</option>
+              <option value="shopping">🛍️ Alışveriş</option>
+              <option value="market">🛒 Market</option>
+              <option value="nature">🌿 Park / Doğa</option>
+              <option value="hotel">🏨 Otel</option>
+              <option value="transit">🚇 Ulaşım</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-700">Semt</label>
+            <select id="pf-district" name="districtId" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold"></select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-700">Plan Günü</label>
+            <select id="pf-day" name="day" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <option value="0">📌 Havuz</option>
+              <option value="1">Gün 1</option>
+              <option value="2">Gün 2</option>
+              <option value="3">Gün 3</option>
+              <option value="4">Gün 4</option>
+              <option value="5">Gün 5</option>
+              <option value="6">Gün 6</option>
+              <option value="7">Gün 7</option>
+              <option value="8">Gün 8</option>
+              <option value="9">Gün 9</option>
+              <option value="10">Gün 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-slate-700">Açılış Saatleri</label>
+            <input id="pf-hours" name="hours" placeholder="Örn: 10:00 – 22:00" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-700">Bütçe / Fiyat</label>
+            <input id="pf-price" name="priceLevel" placeholder="Örn: ¥¥ / €€ / Ücretsiz" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700">Rezervasyon / Bilet Notu</label>
+          <input id="pf-booking" name="bookingNote" placeholder="Örn: 2 hafta önceden online bilet al" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-700">Özet / Kişisel Not</label>
+          <textarea id="pf-summary" name="summary" rows="2" placeholder="Bu yerle ilgili notun..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs resize-none"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-700">Harita Konumu</span>
+            <button type="button" id="btn-pin-pick-on-map" class="text-[11px] font-bold text-[#C54027] hover:underline flex items-center gap-1">
+              <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Haritadan Taşı / Seç
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="pf-lat" name="lat" type="number" step="any" required class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono" />
+            <input id="pf-lng" name="lng" type="number" step="any" required class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btn-cancel-pin-modal" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">İptal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#C54027] text-white text-xs font-bold hover:opacity-95">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OFFLINE TOOLS MODAL: CURRENCY + TAX-FREE + BUDGET TRACKER -->
+  <div id="tools-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center font-extrabold text-xs">
+            ¥/€
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900">Çevrimdışı Kur, Tax-Free & Bütçe</h2>
+            <p class="text-xs text-slate-500">%100 uçak modunda çalışır — veriler cihazında kalır</p>
+          </div>
+        </div>
+        <button id="btn-close-tools" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="tools-modal-body" class="space-y-4 py-4 max-h-[74vh] overflow-y-auto">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- SETTINGS & OFFLINE MAP PACK MODAL -->
   <div id="settings-modal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -260,7 +408,7 @@
           </div>
           <div>
             <h2 class="font-display font-bold text-base text-slate-900">Çevrimdışı Harita & Ayarlar</h2>
-            <p class="text-xs text-slate-500">7 şehir çevrimdışı harita paketi, AI ve yedekleme</p>
+            <p class="text-xs text-slate-500">7 şehir çevrimdışı harita paketi, tema, AI ve yedekleme</p>
           </div>
         </div>
         <button id="btn-close-settings" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
@@ -287,7 +435,7 @@
             <div class="w-full h-2 rounded-full bg-emerald-200 overflow-hidden">
               <div id="offline-progress-bar" class="h-full bg-emerald-600 transition-all duration-150" style="width: 0%"></div>
             </div>
-            <div id="offline-progress-label" class="text-[10px] font-bold text-emerald-800 text-right">0 / 1114 karo</div>
+            <div id="offline-progress-label" class="text-[10px] font-bold text-emerald-800 text-right">0 / 1155 karo</div>
           </div>
 
           <div class="grid grid-cols-1 gap-2">
@@ -296,9 +444,20 @@
             </button>
             <button id="btn-cache-offline" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition">
               <i data-lucide="download-cloud" class="w-4 h-4"></i>
-              <span id="btn-cache-offline-text">Tüm 7 Şehri Cihaza Kaydet (35.1 MB)</span>
+              <span id="btn-cache-offline-text">Tüm 7 Şehri Cihaza Kaydet (36.3 MB)</span>
             </button>
           </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-800">🌙 Gece Modu (Dark Mode)</div>
+            <div class="text-[11px] text-slate-500">Akşam yürüyüşlerinde göz yormayan koyu arayüz</div>
+          </div>
+          <button id="btn-settings-dark" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            Değiştir
+          </button>
         </div>
 
         <!-- Gemini API Key -->
@@ -306,7 +465,7 @@
           <div class="flex items-center justify-between">
             <label for="input-gemini-key" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C54027]"></i>
-              Gemini API Anahtarı (gemini-4-hydrogen)
+              Gemini API Anahtarı (7 Şehir AI Ayrıştırıcı)
             </label>
             <span class="text-[10px] font-medium text-slate-500">Opsiyonel</span>
           </div>
@@ -318,10 +477,10 @@
 
         <!-- Export & Share -->
         <div class="space-y-2">
-          <div class="text-xs font-bold text-slate-800">Rehberi Yedekle / Paylaş</div>
+          <div class="text-xs font-bold text-slate-800">Rehberi & Kişisel Kayıtları Yedekle</div>
           <div class="grid grid-cols-2 gap-2">
             <button id="btn-export-json" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON İndir
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Tam JSON Yedek
             </button>
             <button id="btn-copy-md" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i> Rehberi Kopyala
@@ -333,9 +492,14 @@
           </label>
         </div>
 
-        <button id="btn-reset-demo" class="w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition">
-          Sunucudaki Güncel 7 Şehir Atlasını Yeniden Yükle
-        </button>
+        <div class="grid grid-cols-1 gap-2">
+          <button id="btn-reset-demo" class="w-full py-2.5 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200/70 transition">
+            🔄 Sunucudan Atlası Güncelle (Kişisel Notların Korunur)
+          </button>
+          <button id="btn-hard-reset" class="w-full py-2 rounded-xl text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 transition">
+            ⚠️ Bu Cihazdaki Yerel Değişiklikleri Sıfırla
+          </button>
+        </div>
       </div>
     </div>
   </div>

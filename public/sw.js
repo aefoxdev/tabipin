@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'tabipin-shell-v5';
+const SHELL_CACHE = 'tabipin-shell-v6';
 const TILES_CACHE = 'tabipin-tiles-v3';
 
 const APP_SHELL = [

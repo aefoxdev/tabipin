@@ -9,6 +9,8 @@ with the curated Kyoto & Osaka guides and personal Tokyo diary transit routes in
 import json
 import math
 import re
+import sys
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -65,6 +67,10 @@ def slugify(text):
 
 
 def main():
+    if "--force" not in sys.argv:
+        print("UYARI: build_world_trip.py data/trip.json dosyasını baştan üretir ve elle eklenen rotaları/notları ezebilir.")
+        print("Gerçekten baştan üretmek istiyorsan --force parametresi ile çalıştır.")
+        sys.exit(1)
     existing = json.loads(CURRENT_TRIP_PATH.read_text(encoding="utf-8"))
 
     # Keep Kyoto and Osaka curated data intact!
@@ -434,7 +440,7 @@ def main():
             "subtitle": "Tokyo • Kyoto • Osaka • Budapeşte • Viyana • Paris • Lyon",
             "country": "Japonya & Avrupa",
             "currency": "JPY / EUR",
-            "updatedAt": "2026-12-24T15:18:00+03:00",
+            "updatedAt": datetime.now(timezone(timedelta(hours=3))).isoformat(timespec="seconds"),
         },
         "cities": cities,
         "districts": all_districts,
